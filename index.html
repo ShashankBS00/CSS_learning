@@ -1,51 +1,474 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSS Learning Project</title>
-    <!-- Internal CSS -->
+    <title>Complete CSS Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         /* CSS Variables */
         :root {
             --primary-color: #3498db;
             --secondary-color: #2ecc71;
             --text-color: #333;
-            --spacing: 20px;
+            --light-color: #f4f4f4;
+            --dark-color: #2c3e50;
+            --spacing: 8px;
+            --border-radius: 4px;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            padding: 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--dark-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Box Model Demo */
+        .box-model-demo {
+            width: 300px;
+            height: 150px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border: 5px solid var(--dark-color);
+            margin: 30px auto;
+            text-align: center;
+            border-radius: var(--border-radius);
+        }
+
+        /* Color Examples */
+        .color-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .color-box {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--border-radius);
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Flexbox Example */
+        .flex-container {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background-color: #eee;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+
+        .flex-item {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Grid Example */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 20px;
+            background-color: #eee;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+
+        .grid-item {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        /* Card Styles */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: scale(1.05);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+        }
+
+        /* Positioning Examples */
+        .position-example {
+            height: 200px;
+            background-color: #eee;
+            position: relative;
+            margin: 30px 0;
+            border-radius: var(--border-radius);
+        }
+
+        .position-box {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border-radius: var(--border-radius);
+        }
+
+        .static {
+            position: static;
+            background-color: #3498db;
+        }
+
+        .relative {
+            position: relative;
+            top: 20px;
+            left: 30px;
+            background-color: #2ecc71;
+        }
+
+        .absolute {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background-color: #e74c3c;
+        }
+
+        .fixed {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #f39c12;
+            z-index: 100;
+        }
+
+        /* Animation Example */
+        .animated-box {
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-color);
+            border-radius: var(--border-radius);
+            margin: 30px auto;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .flex-container {
+                flex-direction: column;
+            }
+            
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .color-box {
+                width: 100%;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            background-color: var(--dark-color);
+            color: white;
+            border-radius: var(--border-radius);
         }
     </style>
-    <!-- External CSS -->
-    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- Basic Text Styling Section -->
-    <section class="text-section">
-        <h1>Welcome to CSS Learning</h1>
-        <p class="intro">This is an introduction to CSS styling.</p>
-    </section>
+    <div class="container">
+        <header>
+            <h1>Complete CSS Styling Guide</h1>
+            <p>Learn all CSS concepts with practical examples</p>
+        </header>
 
-    <!-- Box Model Demo -->
-    <section class="box-model">
-        <div class="box">Box Model Example</div>
-    </section>
+        <nav>
+            <ul>
+                <li><a href="#colors">Colors</a></li>
+                <li><a href="#typography">Typography</a></li>
+                <li><a href="#box-model">Box Model</a></li>
+                <li><a href="#layout">Layout</a></li>
+                <li><a href="#responsive">Responsive</a></li>
+            </ul>
+        </nav>
 
-    <!-- Flexbox Container -->
-    <section class="flex-container">
-        <div class="flex-item">Item 1</div>
-        <div class="flex-item">Item 2</div>
-        <div class="flex-item">Item 3</div>
-    </section>
+        <section id="colors">
+            <h2>CSS Colors</h2>
+            <p>CSS supports various color formats:</p>
+            <div class="color-examples">
+                <div class="color-box" style="background-color: #3498db;">Hex<br>#3498db</div>
+                <div class="color-box" style="background-color: rgb(52, 152, 219);">RGB<br>rgb(52, 152, 219)</div>
+                <div class="color-box" style="background-color: hsl(204, 70%, 53%);">HSL<br>hsl(204, 70%, 53%)</div>
+                <div class="color-box" style="background: linear-gradient(to right, #3498db, #2ecc71);">Gradient</div>
+            </div>
+        </section>
 
-    <!-- Grid Container -->
-    <section class="grid-container">
-        <div class="grid-item">Grid 1</div>
-        <div class="grid-item">Grid 2</div>
-        <div class="grid-item">Grid 3</div>
-        <div class="grid-item">Grid 4</div>
-    </section>
+        <section id="typography">
+            <h2>Typography & Fonts</h2>
+            <p>This example uses Google Fonts (Poppins) with fallbacks.</p>
+            <div class="card">
+                <div class="card-content">
+                    <h3>Font Styling Examples</h3>
+                    <p style="font-weight: 300;">This is light weight text (300)</p>
+                    <p style="font-weight: 400;">This is regular weight text (400)</p>
+                    <p style="font-weight: 600;">This is bold weight text (600)</p>
+                    <p style="font-style: italic;">This is italic text</p>
+                    <p style="letter-spacing: 3px;">This has letter spacing</p>
+                    <p style="text-transform: uppercase;">This is uppercase text</p>
+                </div>
+            </div>
+        </section>
 
-    <!-- Animation Demo -->
-    <div class="animated-box"></div>
+        <section id="box-model">
+            <h2>Box Model</h2>
+            <p>Every element is a box with content, padding, border, and margin.</p>
+            <div class="box-model-demo">
+                Content Box
+                <div style="font-size: 12px; margin-top: 10px;">
+                    Width: 300px + 40px padding + 10px border = 350px total
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>CSS Units</h2>
+            <p>CSS supports various units for sizing elements:</p>
+            <div class="card">
+                <div class="card-content">
+                    <div style="height: 20px; width: 200px; background: var(--primary-color); margin: 10px 0;">
+                        200px (pixels)
+                    </div>
+                    <div style="height: 20px; width: 50%; background: var(--secondary-color); margin: 10px 0;">
+                        50% (percentage)
+                    </div>
+                    <div style="height: 20px; width: 10em; background: #e74c3c; margin: 10px 0;">
+                        10em (relative to font size)
+                    </div>
+                    <div style="height: 20px; width: 20rem; background: #f39c12; margin: 10px 0;">
+                        20rem (relative to root font size)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Flexbox Layout</h2>
+            <p>Flexbox makes it easy to create flexible and responsive layouts.</p>
+            <div class="flex-container">
+                <div class="flex-item">Item 1</div>
+                <div class="flex-item">Item 2</div>
+                <div class="flex-item">Item 3</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>CSS Grid Layout</h2>
+            <p>CSS Grid is a two-dimensional layout system.</p>
+            <div class="grid-container">
+                <div class="grid-item">Grid Item 1</div>
+                <div class="grid-item">Grid Item 2</div>
+                <div class="grid-item">Grid Item 3</div>
+                <div class="grid-item">Grid Item 4</div>
+                <div class="grid-item">Grid Item 5</div>
+                <div class="grid-item">Grid Item 6</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Positioning</h2>
+            <p>CSS provides different positioning methods.</p>
+            <div class="position-example">
+                <div class="position-box static">Static</div>
+                <div class="position-box relative">Relative</div>
+                <div class="position-box absolute">Absolute</div>
+                <div class="position-box fixed">Fixed</div>
+            </div>
+        </section>
+
+        <section id="responsive">
+            <h2>Responsive Design</h2>
+            <p>This page uses media queries to adapt to different screen sizes. Try resizing your browser!</p>
+            <p>It also uses relative units like percentages, rem, and em for flexible sizing.</p>
+        </section>
+
+        <section>
+            <h2>Transitions & Animations</h2>
+            <p>CSS allows you to create smooth transitions and animations.</p>
+            <div class="animated-box"></div>
+            <p>Hover over the navigation menu to see transition effects.</p>
+            <button class="btn">Hover Me</button>
+        </section>
+
+        <footer>
+            <p>Created as a complete CSS example for beginners</p>
+            <p>Now it's your turn to experiment with these concepts!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple JavaScript to demonstrate interaction
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.querySelector('.btn');
+            btn.addEventListener('click', function() {
+                alert('You clicked the button! Now try styling your own.');
+            });
+        });
+    </script>
 </body>
 </html>
